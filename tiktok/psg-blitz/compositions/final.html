@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; }
+    .bg { position:absolute; inset:0; background: radial-gradient(120% 70% at 50% 35%, #12286b 0%, #07112e 70%); overflow:hidden; }
+      .stripe { position:absolute; left:990px; top:-300px; width:200px; height:2600px; background:#e30613; opacity:.9; }
+      .pitch { position:absolute; left:50%; top:960px; width:900px; height:900px; margin:-450px 0 0 -450px; border:6px solid rgba(255,255,255,.06); border-radius:50%; }
+      .halfway { position:absolute; left:0; right:0; top:957px; height:6px; background:rgba(255,255,255,.06); }
+      .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:40px; letter-spacing:.18em; color:#ff3b45; text-transform:uppercase; }
+      .big { position:absolute; left:120px; font-family:"League Gothic"; color:#fff; line-height:.86; text-transform:uppercase; }
+      .body { position:absolute; left:120px; width:660px; font-family:"Inter"; font-weight:700; color:#fff; font-size:44px; line-height:1.2; }
+      .src { position:absolute; left:120px; width:660px; font-family:"Inter"; font-weight:400; color:rgba(255,255,255,.75); font-size:28px; }
+    
+    #final-score { top:370px; font-size:420px; }
+    #final-score .red { color:#ff3b45; }
+    #final-teams { top:755px; font-size:90px; color:rgba(255,255,255,.75); }
+    #final-sub { top:875px; width:600px; }
+    #final-cta { top:1060px; font-size:110px; color:#ff3b45; }
+    #final-src { top:1195px; }
+
+  </style>
+  <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
+    <div class="bg" data-layout-ignore><div class="pitch"></div><div class="halfway"></div><div class="stripe" id="final-stripe"></div></div>
+    <div class="cam" id="final-cam" data-layout-allow-overflow style="position:absolute;inset:0;">
+
+      <div class="kicker" id="final-k" style="top:300px">Full time</div>
+      <div class="big" id="final-score">0–<span class="red">6</span></div>
+      <div class="big" id="final-teams">Villarreal · PSG</div>
+      <div class="body" id="final-sub">PSG: 20 goals in 4 UCL games. A record at this stage.</div>
+      <div class="big" id="final-cta">Who stops them?</div>
+      <div class="src" id="final-src">Sources: Opta, PSG.fr, Flashscore</div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#final-stripe", { rotation: 18, x: 0 }, { rotation: 18, x: 60, duration: 6, ease: "none" }, 0);
+
+    tl.fromTo("#final-score", { scale: 1.2, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.4, ease: "power4.out" }, 0.3);
+    tl.fromTo("#final-sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.8);
+    tl.fromTo("#final-cta", { opacity: 0, scale: 0.9, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 1.6);
+    tl.fromTo("#final-src", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.8);
+    tl.fromTo("#final-cam", { scale: 1.0, transformOrigin: "120px 300px" }, { scale: 1.04, duration: 5.5, ease: "none" }, 0);
+
+    window.__timelines["final"] = tl;
+  </script>
+</template>

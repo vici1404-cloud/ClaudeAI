@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; }
+    .bg { position:absolute; inset:0; background: radial-gradient(120% 70% at 50% 35%, #12286b 0%, #07112e 70%); overflow:hidden; }
+      .stripe { position:absolute; left:990px; top:-300px; width:200px; height:2600px; background:#e30613; opacity:.9; }
+      .pitch { position:absolute; left:50%; top:960px; width:900px; height:900px; margin:-450px 0 0 -450px; border:6px solid rgba(255,255,255,.06); border-radius:50%; }
+      .halfway { position:absolute; left:0; right:0; top:957px; height:6px; background:rgba(255,255,255,.06); }
+      .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:40px; letter-spacing:.18em; color:#ff3b45; text-transform:uppercase; }
+      .big { position:absolute; left:120px; font-family:"League Gothic"; color:#fff; line-height:.86; text-transform:uppercase; }
+      .body { position:absolute; left:120px; width:660px; font-family:"Inter"; font-weight:700; color:#fff; font-size:44px; line-height:1.2; }
+      .src { position:absolute; left:120px; width:660px; font-family:"Inter"; font-weight:400; color:rgba(255,255,255,.75); font-size:28px; }
+    
+    #hook-h1 { top:360px; font-size:330px; }
+    #hook-h2 { top:660px; font-size:150px; }
+    #hook-h2 .red { color:#ff3b45; }
+    #hook-sub { top:880px; }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div class="bg" data-layout-ignore><div class="pitch"></div><div class="halfway"></div><div class="stripe" id="hook-stripe"></div></div>
+    <div class="cam" id="hook-cam" data-layout-allow-overflow style="position:absolute;inset:0;">
+
+      <div class="kicker" id="hook-k" style="top:300px">Champions League</div>
+      <div class="big" id="hook-h1">4 goals</div>
+      <div class="big" id="hook-h2">in <span class="red" id="hook-17">17</span> minutes</div>
+      <div class="body" id="hook-sub">Villarreal vs PSG.<br>Never done faster.</div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-stripe", { rotation: 18, x: 0 }, { rotation: 18, x: 60, duration: 6, ease: "none" }, 0);
+
+    tl.fromTo("#hook-cam", { scale: 1.0, transformOrigin: "120px 300px" }, { scale: 1.07, duration: 3, ease: "none" }, 0);
+    tl.fromTo("#hook-h1", { scale: 1.12, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.35, ease: "power4.out" }, 0);
+    tl.fromTo("#hook-17", { opacity: 1 }, { opacity: 0.35, duration: 0.12, yoyo: true, repeat: 3, ease: "none" }, 1.1);
+    tl.fromTo("#hook-sub", { opacity: 0.0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.3);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

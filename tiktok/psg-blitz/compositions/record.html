@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; }
+    .bg { position:absolute; inset:0; background: radial-gradient(120% 70% at 50% 35%, #12286b 0%, #07112e 70%); overflow:hidden; }
+      .stripe { position:absolute; left:990px; top:-300px; width:200px; height:2600px; background:#e30613; opacity:.9; }
+      .pitch { position:absolute; left:50%; top:960px; width:900px; height:900px; margin:-450px 0 0 -450px; border:6px solid rgba(255,255,255,.06); border-radius:50%; }
+      .halfway { position:absolute; left:0; right:0; top:957px; height:6px; background:rgba(255,255,255,.06); }
+      .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:40px; letter-spacing:.18em; color:#ff3b45; text-transform:uppercase; }
+      .big { position:absolute; left:120px; font-family:"League Gothic"; color:#fff; line-height:.86; text-transform:uppercase; }
+      .body { position:absolute; left:120px; width:660px; font-family:"Inter"; font-weight:700; color:#fff; font-size:44px; line-height:1.2; }
+      .src { position:absolute; left:120px; width:660px; font-family:"Inter"; font-weight:400; color:rgba(255,255,255,.75); font-size:28px; }
+    
+    #record-clock { top:350px; font-size:400px; font-variant-numeric: tabular-nums; }
+    #record-h { top:720px; font-size:120px; color:#fff; }
+    #record-h .red { color:#ff3b45; }
+    #record-sub { top:870px; }
+    #record-src { top:1170px; }
+
+  </style>
+  <div id="root" data-composition-id="record" data-width="1080" data-height="1920">
+    <div class="bg" data-layout-ignore><div class="pitch"></div><div class="halfway"></div><div class="stripe" id="record-stripe"></div></div>
+    <div class="cam" id="record-cam" data-layout-allow-overflow style="position:absolute;inset:0;">
+
+      <div class="kicker" id="record-k" style="top:300px">Official timing</div>
+      <div class="big" id="record-clock">00:00</div>
+      <div class="big" id="record-h">Fastest <span class="red">4 goals</span></div>
+      <div class="body" id="record-sub">in Champions League history.<br>Fourth goal: 16 min 2 sec.</div>
+      <div class="src" id="record-src">Source: Opta</div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#record-stripe", { rotation: 18, x: 0 }, { rotation: 18, x: 60, duration: 6, ease: "none" }, 0);
+
+    const clock = document.querySelector("#record-clock");
+    const st = { v: 0 };
+    const fmt = (s) => { s = Math.round(s); const m = Math.floor(s / 60), r = s % 60; return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0"); };
+    tl.fromTo(st, { v: 0 }, { v: 962, duration: 1.4, ease: "power2.out", onUpdate: () => { clock.textContent = fmt(st.v); } }, 0.2);
+    tl.fromTo("#record-clock", { scale: 1.12, color: "#ffffff", transformOrigin: "0% 50%" }, { scale: 1, color: "#ff3b45", duration: 0.35, ease: "power4.out" }, 1.6);
+    tl.fromTo("#record-sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.9);
+    tl.fromTo("#record-src", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.0);
+    tl.fromTo("#record-cam", { scale: 1.0, transformOrigin: "120px 300px" }, { scale: 1.05, duration: 4, ease: "none" }, 0);
+
+    window.__timelines["record"] = tl;
+  </script>
+</template>
