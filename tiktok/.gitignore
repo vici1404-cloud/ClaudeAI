@@ -5,3 +5,4 @@ check.json
 como/dl/
 como-raw.mp4
 *.wav.tmp
+.*.hf-transaction-*/
