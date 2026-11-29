@@ -1,0 +1,58 @@
+<template>
+  <style>
+    :root { --navy:#060A17; --ink:#ffffff; --volt:#D7FF3A; --blue:#3C7BFF; --red:#FF3D3D; --muted:rgba(255,255,255,.62); }
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Inter"; color:var(--ink); }
+    .cam { position:absolute; inset:0; }
+    .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:38px; letter-spacing:.2em; color:var(--volt); text-transform:uppercase; }
+    .huge { position:absolute; font-family:"League Gothic"; line-height:.86; text-transform:uppercase; color:var(--ink); }
+    .glass { position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border:2px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+    .photo { position:absolute; left:-80px; top:0; width:1240px; height:1920px; object-fit:cover; }
+    .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.55) 0%, rgba(6,10,23,.25) 35%, rgba(6,10,23,.85) 62%, #060A17 78%); }
+
+
+    #cta-k { top:330px; }
+    .fx { position:absolute; left:120px; width:760px; height:130px; display:flex; align-items:center; gap:24px; padding:0 30px; }
+    .fx b { font-family:"Oswald"; font-weight:700; font-size:28px; letter-spacing:.18em; color:var(--muted); }
+    .fx span { font-family:"League Gothic"; font-size:88px; text-transform:uppercase; }
+    .opt { position:absolute; top:420px; width:350px; height:420px; border-radius:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .opt span { font-family:"League Gothic"; font-size:104px; text-transform:uppercase; }
+    .opt em { font-style:normal; font-family:"Oswald"; font-weight:700; font-size:30px; letter-spacing:.2em; margin-top:14px; }
+    #cta-a { left:120px; background:linear-gradient(160deg, rgba(60,123,255,.6), rgba(60,123,255,.15)); border:3px solid var(--blue); }
+    #cta-b { left:530px; background:linear-gradient(160deg, rgba(215,255,58,.45), rgba(215,255,58,.1)); border:3px solid var(--volt); }
+    #cta-or { position:absolute; left:455px; top:580px; width:100px; height:100px; border-radius:50%; background:#060A17; border:3px solid #fff; display:flex; align-items:center; justify-content:center; font-family:"League Gothic"; font-size:56px; }
+    #cta-c { left:120px; top:880px; font-size:110px; color:var(--volt); }
+    #cta-arrow { position:absolute; left:560px; top:880px; font-family:"League Gothic"; font-size:110px; color:var(--volt); }
+    #cta-brand { position:absolute; left:120px; top:1010px; font-family:"Oswald"; font-weight:700; font-size:30px; letter-spacing:.5em; color:rgba(255,255,255,.75); }
+
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div class="cam" id="cta-cam" data-layout-allow-overflow>
+
+      <div class="kicker" id="cta-k">Still to come</div>
+      <div class="glass fx" id="cta-f1" style="top:420px"><b>VS</b><span>Paris Saint-Germain</span></div>
+      <div class="glass fx" id="cta-f2" style="top:580px"><b>VS</b><span>Barcelona</span></div>
+      <div class="opt" id="cta-a"><span>Fairytale</span><em>A</em></div>
+      <div class="opt" id="cta-b"><span>Superclub</span><em>B</em></div>
+      <div id="cta-or">OR</div>
+      <div class="huge" id="cta-c">Comment</div>
+      <div id="cta-arrow">↓</div>
+      <div id="cta-brand">TOUCHLINE</div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#cta-f1", { opacity: 0, x: 100, rotationY: -40 }, { opacity: 1, x: 0, rotationY: 0, duration: .4, ease: "power3.out" }, -0.09);
+    tl.fromTo("#cta-f2", { opacity: 0, x: 100, rotationY: -40 }, { opacity: 1, x: 0, rotationY: 0, duration: .4, ease: "power3.out" }, 0.57);
+    tl.fromTo("#cta-f1, #cta-f2, #cta-k", { opacity: 1 }, { opacity: 0, duration: .25, immediateRender: false }, 2.14);
+    tl.fromTo("#cta-a", { opacity: 0, x: -120, rotationY: 50 }, { opacity: 1, x: 0, rotationY: 0, duration: .45, ease: "power3.out" }, 3.19);
+    tl.fromTo("#cta-or", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(3)" }, 4.46);
+    tl.fromTo("#cta-b", { opacity: 0, x: 120, rotationY: -50 }, { opacity: 1, x: 0, rotationY: 0, duration: .45, ease: "power3.out" }, 5.10);
+    tl.fromTo("#cta-c", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out" }, 6.37);
+    tl.fromTo("#cta-arrow", { opacity: 0, y: -20 }, { opacity: 1, y: 20, duration: .4, yoyo: true, repeat: 4, ease: "sine.inOut" }, 6.47);
+    tl.fromTo("#cta-brand", { opacity: 0 }, { opacity: 1, duration: .4 }, 6.47);
+
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

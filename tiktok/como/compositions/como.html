@@ -1,0 +1,38 @@
+<template>
+  <style>
+    :root { --navy:#060A17; --ink:#ffffff; --volt:#D7FF3A; --blue:#3C7BFF; --red:#FF3D3D; --muted:rgba(255,255,255,.62); }
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Inter"; color:var(--ink); }
+    .cam { position:absolute; inset:0; }
+    .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:38px; letter-spacing:.2em; color:var(--volt); text-transform:uppercase; }
+    .huge { position:absolute; font-family:"League Gothic"; line-height:.86; text-transform:uppercase; color:var(--ink); }
+    .glass { position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border:2px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+    .photo { position:absolute; left:-80px; top:0; width:1240px; height:1920px; object-fit:cover; }
+    .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.55) 0%, rgba(6,10,23,.25) 35%, rgba(6,10,23,.85) 62%, #060A17 78%); }
+
+
+    #como-title { left:110px; top:520px; font-size:330px; color:var(--ink); letter-spacing:.02em; } .lt { display:inline-block; }
+    #como-k { top:430px; }
+    #como-sub { position:absolute; left:120px; top:830px; font-family:"Oswald"; font-weight:700; font-size:44px; letter-spacing:.3em; color:var(--volt); }
+
+  </style>
+  <div id="root" data-composition-id="como" data-width="1080" data-height="1920">
+    <div class="cam" id="como-cam" data-layout-allow-overflow>
+
+      <img class="photo" id="como-photo" src="assets/img/night.jpg" alt="">
+      <div class="shade"></div>
+      <div class="kicker" id="como-k">This is</div>
+      <div class="huge" id="como-title"><span class="lt" id="como-l0">C</span><span class="lt" id="como-l1">o</span><span class="lt" id="como-l2">m</span><span class="lt" id="como-l3">o</span></div>
+      <div id="como-sub">COMO 1907 · ITALY</div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#como-photo", { scale: 1.1, x: 0 }, { scale: 1.22, x: -60, duration: 1.3299999999999992, ease: "none" }, 0);
+    [0,1,2,3].forEach((i) => tl.fromTo("#como-l" + i, { x: (i - 1.5) * 70, opacity: .2 }, { x: 0, opacity: 1, duration: .5, ease: "power3.out" }, 0.22));
+    tl.fromTo("#como-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, 0.47);
+
+    window.__timelines["como"] = tl;
+  </script>
+</template>

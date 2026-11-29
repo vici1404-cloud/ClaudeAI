@@ -1,0 +1,43 @@
+<template>
+  <style>
+    :root { --navy:#060A17; --ink:#ffffff; --volt:#D7FF3A; --blue:#3C7BFF; --red:#FF3D3D; --muted:rgba(255,255,255,.62); }
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Inter"; color:var(--ink); }
+    .cam { position:absolute; inset:0; }
+    .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:38px; letter-spacing:.2em; color:var(--volt); text-transform:uppercase; }
+    .huge { position:absolute; font-family:"League Gothic"; line-height:.86; text-transform:uppercase; color:var(--ink); }
+    .glass { position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border:2px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+    .photo { position:absolute; left:-80px; top:0; width:1240px; height:1920px; object-fit:cover; }
+    .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.55) 0%, rgba(6,10,23,.25) 35%, rgba(6,10,23,.85) 62%, #060A17 78%); }
+
+
+    #hook-photo { opacity:.55; }
+    #hook-k { top:330px; color:var(--muted); }
+    #hook-stamp { left:110px; top:400px; font-size:250px; color:var(--red); padding:10px 34px 0; border:12px solid var(--red); border-radius:18px; }
+    #hook-to { position:absolute; left:120px; top:720px; font-family:"Oswald"; font-weight:700; font-size:44px; letter-spacing:.2em; color:var(--muted); }
+    #hook-now { left:120px; top:790px; font-size:118px; color:var(--volt); }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div class="cam" id="hook-cam" data-layout-allow-overflow>
+
+      <img class="photo" id="hook-photo" src="assets/img/stadium.jpg" alt="">
+      <div class="shade"></div>
+      <div class="kicker" id="hook-k">2017</div>
+      <div class="huge" id="hook-stamp">Bankrupt</div>
+      <div id="hook-to">2026</div>
+      <div class="huge" id="hook-now">3rd in the<br>Champions League</div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#hook-photo", { scale: 1.15, x: 0 }, { scale: 1.25, x: -40, duration: 3, ease: "none" }, 0);
+    tl.fromTo("#hook-stamp", { rotation: -6, scale: 1 }, { rotation: -6, scale: 1.03, duration: 1.95, ease: "none" }, 0);
+    tl.fromTo("#hook-stamp", { scale: 1.45, opacity: .4 }, { scale: 1, opacity: 1, duration: .22, ease: "power4.in", immediateRender: false }, 1.96);
+    tl.fromTo("#hook-cam", { x: 0, y: 0 }, { x: 10, y: -8, duration: .05, yoyo: true, repeat: 5, ease: "none" }, 2.18);
+    tl.fromTo("#hook-now", { opacity: .9, y: 0 }, { opacity: 1, y: -6, duration: 2.8, ease: "none" }, 0);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

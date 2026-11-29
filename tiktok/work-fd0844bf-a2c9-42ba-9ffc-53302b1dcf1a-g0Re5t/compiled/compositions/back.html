@@ -1,0 +1,42 @@
+<template>
+  <style>
+    :root { --navy:#060A17; --ink:#ffffff; --volt:#D7FF3A; --blue:#3C7BFF; --red:#FF3D3D; --muted:rgba(255,255,255,.62); }
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Inter"; color:var(--ink); }
+    .cam { position:absolute; inset:0; }
+    .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:38px; letter-spacing:.2em; color:var(--volt); text-transform:uppercase; }
+    .huge { position:absolute; font-family:"League Gothic"; line-height:.86; text-transform:uppercase; color:var(--ink); }
+    .glass { position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border:2px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+    .photo { position:absolute; left:-80px; top:0; width:1240px; height:1920px; object-fit:cover; }
+    .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.55) 0%, rgba(6,10,23,.25) 35%, rgba(6,10,23,.85) 62%, #060A17 78%); }
+
+
+    #back-k { top:330px; }
+    #back-n { left:120px; top:390px; font-size:430px; color:var(--volt); font-variant-numeric:tabular-nums; }
+    #back-y { left:120px; top:760px; font-size:120px; }
+    #back-s { position:absolute; left:120px; top:880px; width:660px; font-weight:800; font-size:38px; color:var(--muted); }
+
+  </style>
+  <div id="root" data-composition-id="back" data-width="1080" data-height="1920">
+    <div class="cam" id="back-cam" data-layout-allow-overflow>
+
+      <img class="photo" id="back-photo" src="assets/img/stadium.jpg" alt="">
+      <div class="shade"></div>
+      <div class="kicker" id="back-k">Back in Serie A · 2024</div>
+      <div class="huge" id="back-n">0</div>
+      <div class="huge" id="back-y">Years waiting</div>
+      <div id="back-s">Last top-flight season before: 2002-03</div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#back-photo", { scale: 1.1, y: 0 }, { scale: 1.2, y: -60, duration: 3.599999999999998, ease: "none" }, 0);
+    const nEl = document.querySelector("#back-n"); const st = { v: 0 };
+    tl.fromTo(st, { v: 0 }, { v: 21, duration: 1.4, ease: "power2.out", onUpdate: () => { nEl.textContent = String(Math.round(st.v)); } }, 1.24);
+    tl.fromTo("#back-n", { scale: 1.15, transformOrigin: "0% 50%" }, { scale: 1, duration: .3, ease: "power4.out", immediateRender: false }, 2.64);
+    tl.fromTo("#back-s", { opacity: 0 }, { opacity: 1, duration: .3 }, 1.70);
+
+    window.__timelines["back"] = tl;
+  </script>
+</template>

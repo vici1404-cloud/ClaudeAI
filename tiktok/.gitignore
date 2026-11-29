@@ -2,3 +2,6 @@ node_modules/
 .hyperframes/
 render.log
 check.json
+como/dl/
+como-raw.mp4
+*.wav.tmp

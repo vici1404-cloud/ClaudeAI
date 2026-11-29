@@ -1,0 +1,60 @@
+<template>
+  <style>
+    :root { --navy:#060A17; --ink:#ffffff; --volt:#D7FF3A; --blue:#3C7BFF; --red:#FF3D3D; --muted:rgba(255,255,255,.62); }
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Inter"; color:var(--ink); }
+    .cam { position:absolute; inset:0; }
+    .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:38px; letter-spacing:.2em; color:var(--volt); text-transform:uppercase; }
+    .huge { position:absolute; font-family:"League Gothic"; line-height:.86; text-transform:uppercase; color:var(--ink); }
+    .glass { position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border:2px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+    .photo { position:absolute; left:-80px; top:0; width:1240px; height:1920px; object-fit:cover; }
+    .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.55) 0%, rgba(6,10,23,.25) 35%, rgba(6,10,23,.85) 62%, #060A17 78%); }
+
+
+    #root { background:#020308; }
+    #lens-came { left:120px; top:420px; font-size:120px; color:var(--muted); }
+    #lens-name { left:120px; top:520px; font-size:200px; }
+    #lens-nine { left:110px; top:360px; font-size:560px; color:var(--volt); text-shadow:0 0 80px rgba(215,255,58,.6); }
+    #lens-one { left:590px; top:360px; font-size:560px; color:rgba(255,255,255,.85); }
+    #lens-dash { left:395px; top:360px; font-size:560px; color:rgba(255,255,255,.5); }
+    #lens-away { position:absolute; left:120px; top:880px; padding:10px 24px; border:4px solid var(--volt); border-radius:12px; color:var(--volt); font-family:"Oswald"; font-weight:700; font-size:40px; letter-spacing:.16em; }
+    #lens-rec { left:120px; top:330px; width:760px; height:500px; padding:40px; }
+    #lens-rec .a { font-family:"Oswald"; font-weight:700; font-size:30px; letter-spacing:.2em; color:var(--volt); }
+    #lens-rec .b { font-family:"League Gothic"; font-size:118px; line-height:.92; text-transform:uppercase; margin-top:18px; }
+    #lens-rec .c { font-family:"Inter"; font-weight:700; font-size:30px; color:var(--muted); margin-top:22px; }
+    .ray { position:absolute; left:450px; top:600px; width:2400px; height:60px; margin:-30px 0 0 -1200px; background:linear-gradient(90deg, transparent, rgba(215,255,58,.25), transparent); }
+
+  </style>
+  <div id="root" data-composition-id="lens" data-width="1080" data-height="1920">
+    <div class="cam" id="lens-cam" data-layout-allow-overflow>
+
+      <div class="ray" id="lens-ray1" data-layout-ignore></div><div class="ray" id="lens-ray2" data-layout-ignore></div>
+      <div class="huge" id="lens-came">Then came</div>
+      <div class="huge" id="lens-name">Lens</div>
+      <div class="huge" id="lens-nine">9</div>
+      <div class="huge" id="lens-dash">–</div>
+      <div class="huge" id="lens-one">1</div>
+      <div id="lens-away">AWAY FROM HOME</div>
+      <div class="glass" id="lens-rec"><div class="a">LENS 1–9 COMO · 4 NOV 2026</div><div class="b">Biggest away win in Champions League history</div><div class="c">First away side ever to score nine</div></div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#lens-came", { opacity: 0 }, { opacity: 1, duration: .3 }, 0.00);
+    tl.fromTo("#lens-name", { opacity: 0, scale: 1.3, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: .35, ease: "power4.out" }, 1.00);
+    tl.fromTo("#lens-came, #lens-name", { opacity: 1 }, { opacity: 0, duration: .15, immediateRender: false }, 1.94);
+    tl.fromTo("#lens-nine", { opacity: 0, scale: 2.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .22, ease: "power4.in" }, 1.99);
+    tl.fromTo("#lens-dash", { opacity: 0 }, { opacity: 1, duration: .2 }, 2.87);
+    tl.fromTo("#lens-one", { opacity: 0, scale: 2.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .22, ease: "power4.in" }, 2.97);
+    tl.fromTo("#lens-cam", { x: 0, y: 0 }, { x: 14, y: -10, duration: .05, yoyo: true, repeat: 5, ease: "none" }, 2.21);
+    tl.fromTo("#lens-cam", { x: 0, y: 0 }, { x: -14, y: 10, duration: .05, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 3.19);
+    tl.fromTo("#lens-ray1", { rotation: 20, opacity: 0 }, { rotation: 60, opacity: 1, duration: 3, ease: "none" }, 2.09);
+    tl.fromTo("#lens-ray2", { rotation: -30, opacity: 0 }, { rotation: -70, opacity: 1, duration: 3, ease: "none" }, 2.09);
+    tl.fromTo("#lens-away", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, 3.83);
+    tl.fromTo("#lens-nine, #lens-dash, #lens-one, #lens-away", { opacity: 1 }, { opacity: 0, duration: .2, immediateRender: false }, 4.87);
+    tl.fromTo("#lens-rec", { opacity: 0, rotationX: 60, y: 80 }, { opacity: 1, rotationX: 0, y: 0, duration: .5, ease: "power3.out" }, 5.07);
+
+    window.__timelines["lens"] = tl;
+  </script>
+</template>
