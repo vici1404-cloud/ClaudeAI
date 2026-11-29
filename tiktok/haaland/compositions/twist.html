@@ -1,0 +1,52 @@
+<template>
+  <style>
+    :root { --navy:#060A17; --ink:#ffffff; --volt:#D7FF3A; --blue:#3C7BFF; --red:#FF3D3D; --muted:rgba(255,255,255,.62); }
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Inter"; color:var(--ink); }
+    .cam { position:absolute; inset:0; }
+    .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:38px; letter-spacing:.2em; color:var(--volt); text-transform:uppercase; }
+    .huge { position:absolute; font-family:"League Gothic"; line-height:.86; text-transform:uppercase; color:var(--ink); }
+    .glass { position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border:2px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+    .photo { position:absolute; left:-80px; top:0; width:1240px; height:1920px; object-fit:cover; }
+    .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.55) 0%, rgba(6,10,23,.25) 35%, rgba(6,10,23,.85) 62%, #060A17 78%); }
+
+    .tag { position:absolute; padding:8px 18px; border-radius:10px; font-family:"Oswald"; font-weight:700; font-size:32px; letter-spacing:.14em; }
+    .unc { background:#FFB020; color:#1a1000; }
+    .stamp { position:absolute; font-family:"League Gothic"; text-transform:uppercase; color:var(--red); border:12px solid var(--red); border-radius:16px; padding:6px 30px 0; line-height:.9; }
+
+
+    #tw-photo { object-position:68% 50%; }
+    #tw-k { top:330px; }
+    #tw-yr { left:120px; top:380px; font-size:360px; color:var(--volt); font-variant-numeric:tabular-nums; }
+    #tw-l { left:120px; top:690px; font-size:100px; }
+    #tw-q { left:120px; top:400px; width:700px; height:500px; padding:40px; }
+    #tw-q .m { font-family:"League Gothic"; font-size:180px; line-height:.5; color:#8CC8FF; }
+    #tw-q .t { font-family:"League Gothic"; font-size:104px; line-height:.95; text-transform:uppercase; margin-top:18px; }
+    #tw-q .a { font-family:"Oswald"; font-weight:700; font-size:30px; letter-spacing:.18em; color:var(--muted); margin-top:20px; }
+
+  </style>
+  <div id="root" data-composition-id="twist" data-width="1080" data-height="1920">
+    <div class="cam" id="twist-cam" data-layout-allow-overflow>
+
+      <img class="photo" id="tw-photo" src="assets/img/contract.jpg" alt="">
+      <div class="shade"></div>
+      <div class="kicker" id="tw-k">The twist</div>
+      <div class="huge" id="tw-yr">2026</div>
+      <div class="huge" id="tw-l">Contract until</div>
+      <div class="glass" id="tw-q"><div class="m">“</div><div class="t">I'm a City player, and I'm incredibly happy here.</div><div class="a">ERLING HAALAND</div></div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#tw-photo", { scale: 1.08, x: 0 }, { scale: 1.22, x: -70, duration: 9.700000000000003, ease: "none" }, 0);
+    const yr = document.querySelector("#tw-yr"); const yv = { v: 2026 };
+    tl.fromTo(yv, { v: 2026 }, { v: 2034, duration: 1.2, ease: "power2.out", onUpdate: () => { yr.textContent = String(Math.round(yv.v)); } }, 1.95);
+    tl.fromTo("#tw-yr", { scale: 1.15, transformOrigin: "0% 50%" }, { scale: 1, duration: .3, ease: "power4.out", immediateRender: false }, 3.15);
+    tl.fromTo("#tw-l", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, 1.92);
+    tl.fromTo("#tw-yr, #tw-l", { opacity: 1 }, { opacity: 0, duration: .25, immediateRender: false }, 4.68);
+    tl.fromTo("#tw-q", { opacity: 0, scale: .85, rotationY: -25 }, { opacity: 1, scale: 1, rotationY: 0, duration: .45, ease: "power3.out" }, 4.93);
+
+    window.__timelines["twist"] = tl;
+  </script>
+</template>

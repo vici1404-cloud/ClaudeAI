@@ -7,3 +7,4 @@ como-raw.mp4
 *.wav.tmp
 .*.hf-transaction-*/
 work-*/
+haaland/tools/__pycache__/

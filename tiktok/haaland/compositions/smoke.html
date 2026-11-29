@@ -1,0 +1,51 @@
+<template>
+  <style>
+    :root { --navy:#060A17; --ink:#ffffff; --volt:#D7FF3A; --blue:#3C7BFF; --red:#FF3D3D; --muted:rgba(255,255,255,.62); }
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Inter"; color:var(--ink); }
+    .cam { position:absolute; inset:0; }
+    .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:38px; letter-spacing:.2em; color:var(--volt); text-transform:uppercase; }
+    .huge { position:absolute; font-family:"League Gothic"; line-height:.86; text-transform:uppercase; color:var(--ink); }
+    .glass { position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border:2px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+    .photo { position:absolute; left:-80px; top:0; width:1240px; height:1920px; object-fit:cover; }
+    .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.55) 0%, rgba(6,10,23,.25) 35%, rgba(6,10,23,.85) 62%, #060A17 78%); }
+
+    .tag { position:absolute; padding:8px 18px; border-radius:10px; font-family:"Oswald"; font-weight:700; font-size:32px; letter-spacing:.14em; }
+    .unc { background:#FFB020; color:#1a1000; }
+    .stamp { position:absolute; font-family:"League Gothic"; text-transform:uppercase; color:var(--red); border:12px solid var(--red); border-radius:16px; padding:6px 30px 0; line-height:.9; }
+
+
+    .puff { position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(200,215,235,.28), rgba(200,215,235,0) 65%); }
+    #sm-k { top:330px; }
+    .ck { left:120px; width:700px; height:124px; padding:0 34px; display:flex; align-items:center; justify-content:space-between; }
+    .ck span { font-family:"League Gothic"; font-size:84px; text-transform:uppercase; }
+    .ck b { font-family:"Inter"; font-weight:900; font-size:70px; }
+    .ck b.n { color:var(--red); } .ck b.y { color:var(--volt); }
+    #sm-end { left:120px; top:880px; font-size:100px; color:var(--volt); }
+
+  </style>
+  <div id="root" data-composition-id="smoke" data-width="1080" data-height="1920">
+    <div class="cam" id="smoke-cam" data-layout-allow-overflow>
+
+      <div data-layout-ignore><div class="puff" id="sm-p0" style="left:-200px; top:700px; width:700px; height:700px"></div><div class="puff" id="sm-p1" style="left:300px; top:820px; width:800px; height:800px"></div><div class="puff" id="sm-p2" style="left:600px; top:640px; width:650px; height:650px"></div><div class="puff" id="sm-p3" style="left:-100px; top:980px; width:900px; height:900px"></div><div class="puff" id="sm-p4" style="left:450px; top:1050px; width:750px; height:750px"></div></div>
+      <div class="kicker" id="sm-k">So, what do we actually have?</div>
+      <div class="glass ck" id="sm-r0" style="top:400px"><span>Transfer request</span><b class="n">✕</b></div><div class="glass ck" id="sm-r1" style="top:550px"><span>Bid</span><b class="n">✕</b></div><div class="glass ck" id="sm-r2" style="top:700px"><span>Smoke</span><b class="y">✓</b></div>
+      <div class="huge" id="sm-end">Where there's smoke…</div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#sm-r0", { opacity: 0, x: -100 }, { opacity: 1, x: 0, duration: .3, ease: "power3.out" }, 1.43);
+    tl.fromTo("#sm-r1", { opacity: 0, x: -100 }, { opacity: 1, x: 0, duration: .3, ease: "power3.out" }, 2.47);
+    tl.fromTo("#sm-r2", { opacity: 0, x: -100 }, { opacity: 1, x: 0, duration: .3, ease: "power3.out" }, 3.44);
+    tl.fromTo("#sm-p0", { x: 0, y: 0, opacity: .4 }, { x: 160, y: -120, opacity: 1, duration: 6.100000000000001, ease: "sine.inOut" }, 0);
+    tl.fromTo("#sm-p1", { x: 0, y: 0, opacity: .4 }, { x: -160, y: -120, opacity: 1, duration: 6.100000000000001, ease: "sine.inOut" }, 0);
+    tl.fromTo("#sm-p2", { x: 0, y: 0, opacity: .4 }, { x: 160, y: -120, opacity: 1, duration: 6.100000000000001, ease: "sine.inOut" }, 0);
+    tl.fromTo("#sm-p3", { x: 0, y: 0, opacity: .4 }, { x: -160, y: -120, opacity: 1, duration: 6.100000000000001, ease: "sine.inOut" }, 0);
+    tl.fromTo("#sm-p4", { x: 0, y: 0, opacity: .4 }, { x: 160, y: -120, opacity: 1, duration: 6.100000000000001, ease: "sine.inOut" }, 0);
+    tl.fromTo("#sm-end", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out" }, 4.36);
+
+    window.__timelines["smoke"] = tl;
+  </script>
+</template>

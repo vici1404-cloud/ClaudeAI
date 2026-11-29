@@ -1,0 +1,42 @@
+<template>
+  <style>
+    :root { --navy:#060A17; --ink:#ffffff; --volt:#D7FF3A; --blue:#3C7BFF; --red:#FF3D3D; --muted:rgba(255,255,255,.62); }
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Inter"; color:var(--ink); }
+    .cam { position:absolute; inset:0; }
+    .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:38px; letter-spacing:.2em; color:var(--volt); text-transform:uppercase; }
+    .huge { position:absolute; font-family:"League Gothic"; line-height:.86; text-transform:uppercase; color:var(--ink); }
+    .glass { position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border:2px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+    .photo { position:absolute; left:-80px; top:0; width:1240px; height:1920px; object-fit:cover; }
+    .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.55) 0%, rgba(6,10,23,.25) 35%, rgba(6,10,23,.85) 62%, #060A17 78%); }
+
+    .tag { position:absolute; padding:8px 18px; border-radius:10px; font-family:"Oswald"; font-weight:700; font-size:32px; letter-spacing:.14em; }
+    .unc { background:#FFB020; color:#1a1000; }
+    .stamp { position:absolute; font-family:"League Gothic"; text-transform:uppercase; color:var(--red); border:12px solid var(--red); border-radius:16px; padding:6px 30px 0; line-height:.9; }
+
+
+    #hook-vid { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+    .vshade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.75) 0%, rgba(6,10,23,.15) 30%, rgba(6,10,23,.1) 50%, rgba(6,10,23,.8) 68%, #060A17 85%); }
+    #hook-badge { left:120px; top:310px; }
+    #hook-h { left:120px; top:380px; font-size:170px; }
+    #hook-h .sky { color:#8CC8FF; }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div class="cam" id="hook-cam" data-layout-allow-overflow>
+
+      <video id="hook-vid" class="clip" src="assets/video/tunnel.mp4" data-start="0" data-duration="3.3" muted playsinline></video>
+      <div class="vshade"></div>
+      <div class="tag unc" id="hook-badge">RUMOUR CHECK</div>
+      <div class="huge" id="hook-h">Is Haaland<br><span class="sky">leaving City?</span></div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#hook-h", { y: 0, scale: 1, transformOrigin: "0% 0%" }, { y: -10, scale: 1.03, duration: 3.3, ease: "none" }, 0);
+    tl.fromTo("#hook-badge", { opacity: 1 }, { opacity: .5, duration: .25, yoyo: true, repeat: 5, ease: "none" }, 0.4);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

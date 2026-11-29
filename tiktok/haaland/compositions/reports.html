@@ -1,0 +1,55 @@
+<template>
+  <style>
+    :root { --navy:#060A17; --ink:#ffffff; --volt:#D7FF3A; --blue:#3C7BFF; --red:#FF3D3D; --muted:rgba(255,255,255,.62); }
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Inter"; color:var(--ink); }
+    .cam { position:absolute; inset:0; }
+    .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:38px; letter-spacing:.2em; color:var(--volt); text-transform:uppercase; }
+    .huge { position:absolute; font-family:"League Gothic"; line-height:.86; text-transform:uppercase; color:var(--ink); }
+    .glass { position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border:2px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+    .photo { position:absolute; left:-80px; top:0; width:1240px; height:1920px; object-fit:cover; }
+    .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.55) 0%, rgba(6,10,23,.25) 35%, rgba(6,10,23,.85) 62%, #060A17 78%); }
+
+    .tag { position:absolute; padding:8px 18px; border-radius:10px; font-family:"Oswald"; font-weight:700; font-size:32px; letter-spacing:.14em; }
+    .unc { background:#FFB020; color:#1a1000; }
+    .stamp { position:absolute; font-family:"League Gothic"; text-transform:uppercase; color:var(--red); border:12px solid var(--red); border-radius:16px; padding:6px 30px 0; line-height:.9; }
+
+
+    #rp-k { top:330px; }
+    .stage { position:absolute; left:120px; top:400px; width:760px; height:640px; perspective:1100px; }
+    .pile { position:absolute; inset:0; transform-style:preserve-3d; }
+    .paper { position:absolute; width:620px; height:420px; padding:26px 30px; background:#f3efe6; color:#141414; border-radius:6px; box-shadow:0 30px 60px rgba(0,0,0,.55); }
+    .paper .mast { font-family:"Playfair Display"; font-weight:700; font-size:40px; border-bottom:3px solid #141414; padding-bottom:8px; }
+    .paper .hd { font-family:"League Gothic"; font-size:72px; line-height:.95; text-transform:uppercase; margin:14px 0 16px; }
+    .paper i { display:block; height:12px; background:#c9c3b6; border-radius:6px; margin:10px 0; }
+    #rp-unc { left:120px; top:950px; }
+    #rp-when { position:absolute; left:120px; top:1020px; font-family:"Oswald"; font-weight:700; font-size:34px; letter-spacing:.12em; color:var(--volt); }
+
+  </style>
+  <div id="root" data-composition-id="reports" data-width="1080" data-height="1920">
+    <div class="cam" id="reports-cam" data-layout-allow-overflow>
+
+      <div class="kicker" id="rp-k">Then the reports started</div>
+      <div class="stage"><div class="pile" id="rp-pile">
+        <div class="paper" data-layout-allow-overlap data-layout-allow-occlusion id="rp-p0" style="top:40px; left:140px"><div class="mast">Transfer gossip</div><div class="hd">Haaland exit talk</div><i style="width:96%"></i><i style="width:88%"></i><i style="width:92%"></i><i style="width:70%"></i></div>
+        <div class="paper" data-layout-allow-overlap data-layout-allow-occlusion id="rp-p1" style="top:20px; left:70px"><div class="mast">Sports press</div><div class="hd">City star weighs future</div><i style="width:96%"></i><i style="width:88%"></i><i style="width:92%"></i><i style="width:70%"></i></div>
+        <div class="paper" data-layout-allow-overlap data-layout-allow-occlusion id="rp-p2" style="top:0px; left:0px"><div class="mast">El Nacional · Spain</div><div class="hd">Haaland considering leaving City</div><i style="width:96%"></i><i style="width:88%"></i><i style="width:92%"></i><i style="width:70%"></i></div>
+      </div></div>
+      <div class="tag unc" id="rp-unc">UNCONFIRMED</div>
+      <div id="rp-when">TARGET: SUMMER 2027</div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#rp-pile", { rotationX: 30, rotationZ: -8 }, { rotationX: 16, rotationZ: -3, duration: 8.6, ease: "power1.out" }, 0);
+    tl.fromTo("#rp-p0", { opacity: 0, y: -300, rotation: 14 }, { opacity: 1, y: 0, rotation: 6, duration: .35, ease: "power3.out" }, 0.53);
+    tl.fromTo("#rp-p1", { opacity: 0, y: -300, rotation: -12 }, { opacity: 1, y: 0, rotation: -3, duration: .35, ease: "power3.out" }, 1.01);
+    tl.fromTo("#rp-p2", { opacity: 0, y: -320, rotation: 10, scale: 1.2 }, { opacity: 1, y: 0, rotation: -1, scale: 1, duration: .4, ease: "power3.out" }, 3.03);
+    tl.fromTo("#rp-unc", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2)" }, 4.39);
+    tl.fromTo("#rp-when", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: .3, ease: "power3.out" }, 7.49);
+    tl.fromTo("#reports-cam", { scale: 1, transformOrigin: "120px 600px" }, { scale: 1.08, duration: 8.6, ease: "none" }, 0);
+
+    window.__timelines["reports"] = tl;
+  </script>
+</template>

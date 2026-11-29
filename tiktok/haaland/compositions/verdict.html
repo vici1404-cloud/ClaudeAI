@@ -1,0 +1,55 @@
+<template>
+  <style>
+    :root { --navy:#060A17; --ink:#ffffff; --volt:#D7FF3A; --blue:#3C7BFF; --red:#FF3D3D; --muted:rgba(255,255,255,.62); }
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Inter"; color:var(--ink); }
+    .cam { position:absolute; inset:0; }
+    .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:38px; letter-spacing:.2em; color:var(--volt); text-transform:uppercase; }
+    .huge { position:absolute; font-family:"League Gothic"; line-height:.86; text-transform:uppercase; color:var(--ink); }
+    .glass { position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border:2px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+    .photo { position:absolute; left:-80px; top:0; width:1240px; height:1920px; object-fit:cover; }
+    .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.55) 0%, rgba(6,10,23,.25) 35%, rgba(6,10,23,.85) 62%, #060A17 78%); }
+
+    .tag { position:absolute; padding:8px 18px; border-radius:10px; font-family:"Oswald"; font-weight:700; font-size:32px; letter-spacing:.14em; }
+    .unc { background:#FFB020; color:#1a1000; }
+    .stamp { position:absolute; font-family:"League Gothic"; text-transform:uppercase; color:var(--red); border:12px solid var(--red); border-radius:16px; padding:6px 30px 0; line-height:.9; }
+
+
+    #vd-photo { left:0; width:1080px; }
+    #vd-k { top:330px; }
+    #vd-sub { position:absolute; left:120px; top:385px; width:700px; font-family:"Oswald"; font-size:34px; letter-spacing:.1em; color:var(--muted); }
+    #vd-stamp { left:120px; top:480px; font-size:220px; }
+    #vd-app { left:120px; top:760px; width:700px; height:120px; padding:0 30px; display:flex; align-items:center; justify-content:space-between; }
+    #vd-app b { font-family:"League Gothic"; font-weight:400; font-size:76px; text-transform:uppercase; }
+    #vd-app i { font-style:normal; font-family:"Oswald"; font-weight:700; font-size:30px; color:var(--volt); letter-spacing:.12em; }
+    #vd-pun { left:120px; top:900px; width:700px; height:120px; padding:0 30px; display:flex; align-items:center; justify-content:space-between; border-color:var(--red); }
+    #vd-pun b { font-family:"League Gothic"; font-weight:400; font-size:76px; text-transform:uppercase; }
+    #vd-q { font-family:"League Gothic"; font-size:96px; color:var(--red); }
+
+  </style>
+  <div id="root" data-composition-id="verdict" data-width="1080" data-height="1920">
+    <div class="cam" id="verdict-cam" data-layout-allow-overflow>
+
+      <img class="photo" id="vd-photo" src="assets/img/gavel.jpg" alt="">
+      <div class="shade"></div>
+      <div class="kicker" id="vd-k">September 2026</div>
+      <div id="vd-sub">INDEPENDENT COMMISSION</div>
+      <div class="stamp" id="vd-stamp">Guilty</div>
+      <div class="glass" id="vd-app"><b>Appeal</b><i>LODGED · HEARING BY JAN</i></div>
+      <div class="glass" id="vd-pun"><b>Punishment</b><span id="vd-q">???</span></div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#vd-photo", { scale: 1.05, y: 0 }, { scale: 1.2, y: -80, duration: 10.3, ease: "none" }, 0);
+    tl.fromTo("#vd-sub", { opacity: 0 }, { opacity: 1, duration: .3 }, 1.20);
+    tl.fromTo("#vd-stamp", { opacity: 0, scale: 1.8, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: .22, ease: "power4.in" }, 2.92);
+    tl.fromTo("#verdict-cam", { x: 0, y: 0 }, { x: 12, y: -8, duration: .05, yoyo: true, repeat: 5, ease: "none" }, 3.15);
+    tl.fromTo("#vd-app", { opacity: 0, x: 120, rotationY: -40 }, { opacity: 1, x: 0, rotationY: 0, duration: .4, ease: "power3.out" }, 6.73);
+    tl.fromTo("#vd-pun", { opacity: 0, x: 120, rotationY: -40 }, { opacity: 1, x: 0, rotationY: 0, duration: .4, ease: "power3.out" }, 7.74);
+    tl.fromTo("#vd-q", { opacity: 1 }, { opacity: .2, duration: .15, yoyo: true, repeat: 9, ease: "none" }, 8.84);
+
+    window.__timelines["verdict"] = tl;
+  </script>
+</template>

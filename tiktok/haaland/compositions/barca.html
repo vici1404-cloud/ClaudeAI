@@ -1,0 +1,42 @@
+<template>
+  <style>
+    :root { --navy:#060A17; --ink:#ffffff; --volt:#D7FF3A; --blue:#3C7BFF; --red:#FF3D3D; --muted:rgba(255,255,255,.62); }
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Inter"; color:var(--ink); }
+    .cam { position:absolute; inset:0; }
+    .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:38px; letter-spacing:.2em; color:var(--volt); text-transform:uppercase; }
+    .huge { position:absolute; font-family:"League Gothic"; line-height:.86; text-transform:uppercase; color:var(--ink); }
+    .glass { position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border:2px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+    .photo { position:absolute; left:-80px; top:0; width:1240px; height:1920px; object-fit:cover; }
+    .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.55) 0%, rgba(6,10,23,.25) 35%, rgba(6,10,23,.85) 62%, #060A17 78%); }
+
+    .tag { position:absolute; padding:8px 18px; border-radius:10px; font-family:"Oswald"; font-weight:700; font-size:32px; letter-spacing:.14em; }
+    .unc { background:#FFB020; color:#1a1000; }
+    .stamp { position:absolute; font-family:"League Gothic"; text-transform:uppercase; color:var(--red); border:12px solid var(--red); border-radius:16px; padding:6px 30px 0; line-height:.9; }
+
+
+    #bc-photo { object-position:60% 50%; }
+    #bc-k { top:330px; }
+    #bc-h { left:120px; top:390px; font-size:190px; }
+    #bc-tag { left:120px; top:580px; }
+
+  </style>
+  <div id="root" data-composition-id="barca" data-width="1080" data-height="1920">
+    <div class="cam" id="barca-cam" data-layout-allow-overflow>
+
+      <img class="photo" id="bc-photo" src="assets/img/barcelona.jpg" alt="">
+      <div class="shade"></div>
+      <div class="kicker" id="bc-k">On his list, reportedly</div>
+      <div class="huge" id="bc-h">Barcelona</div>
+      <div class="tag unc" id="bc-tag">PER EL NACIONAL</div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#bc-photo", { scale: 1.05, x: 40 }, { scale: 1.18, x: -60, duration: 2.0, ease: "none" }, 0);
+    tl.fromTo("#bc-h", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, 0.1);
+
+    window.__timelines["barca"] = tl;
+  </script>
+</template>

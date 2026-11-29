@@ -1,0 +1,52 @@
+<template>
+  <style>
+    :root { --navy:#060A17; --ink:#ffffff; --volt:#D7FF3A; --blue:#3C7BFF; --red:#FF3D3D; --muted:rgba(255,255,255,.62); }
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Inter"; color:var(--ink); }
+    .cam { position:absolute; inset:0; }
+    .kicker { position:absolute; left:120px; font-family:"Oswald"; font-weight:700; font-size:38px; letter-spacing:.2em; color:var(--volt); text-transform:uppercase; }
+    .huge { position:absolute; font-family:"League Gothic"; line-height:.86; text-transform:uppercase; color:var(--ink); }
+    .glass { position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border:2px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+    .photo { position:absolute; left:-80px; top:0; width:1240px; height:1920px; object-fit:cover; }
+    .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,23,.55) 0%, rgba(6,10,23,.25) 35%, rgba(6,10,23,.85) 62%, #060A17 78%); }
+
+    .tag { position:absolute; padding:8px 18px; border-radius:10px; font-family:"Oswald"; font-weight:700; font-size:32px; letter-spacing:.14em; }
+    .unc { background:#FFB020; color:#1a1000; }
+    .stamp { position:absolute; font-family:"League Gothic"; text-transform:uppercase; color:var(--red); border:12px solid var(--red); border-radius:16px; padding:6px 30px 0; line-height:.9; }
+
+
+    #fa-photo { object-position:50% 50%; opacity:0; }
+    .fl { position:absolute; width:420px; height:420px; margin:-210px 0 0 -210px; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 60%); opacity:0; }
+    #fa-k { top:330px; }
+    #fa-card { left:120px; top:400px; width:700px; height:250px; padding:34px; }
+    #fa-card .r { font-family:"Oswald"; font-weight:700; font-size:30px; letter-spacing:.18em; color:var(--volt); }
+    #fa-card .n { font-family:"League Gothic"; font-size:110px; text-transform:uppercase; line-height:.95; margin-top:10px; }
+    #fa-q { left:120px; top:700px; font-size:96px; color:var(--muted); }
+    #fa-maybe { left:110px; top:790px; font-size:250px; color:var(--ink); }
+
+  </style>
+  <div id="root" data-composition-id="father" data-width="1080" data-height="1920">
+    <div class="cam" id="father-cam" data-layout-allow-overflow>
+
+      <img class="photo" id="fa-photo" src="assets/img/white-stadium.jpg" alt="">
+      <div class="shade"></div>
+      <div data-layout-ignore><div class="fl" id="fa-f0" style="left:160px; top:520px"></div><div class="fl" id="fa-f1" style="left:700px; top:460px"></div><div class="fl" id="fa-f2" style="left:420px; top:700px"></div><div class="fl" id="fa-f3" style="left:860px; top:760px"></div><div class="fl" id="fa-f4" style="left:260px; top:860px"></div><div class="fl" id="fa-f5" style="left:620px; top:600px"></div></div>
+      <div class="kicker" id="fa-k">His father</div>
+      <div class="glass" id="fa-card"><div class="r">ALF-INGE HAALAND</div><div class="n">On Real Madrid</div></div>
+      <div class="huge" id="fa-q">His answer:</div>
+      <div class="huge" id="fa-maybe">“Maybe.”</div>
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#fa-f0", { opacity: 0, scale: .4 }, { opacity: .9, scale: 1, duration: .06, yoyo: true, repeat: 1, ease: "none" }, 0.20);tl.fromTo("#fa-f1", { opacity: 0, scale: .4 }, { opacity: .9, scale: 1, duration: .06, yoyo: true, repeat: 1, ease: "none" }, 0.58);tl.fromTo("#fa-f2", { opacity: 0, scale: .4 }, { opacity: .9, scale: 1, duration: .06, yoyo: true, repeat: 1, ease: "none" }, 0.96);tl.fromTo("#fa-f3", { opacity: 0, scale: .4 }, { opacity: .9, scale: 1, duration: .06, yoyo: true, repeat: 1, ease: "none" }, 1.34);tl.fromTo("#fa-f4", { opacity: 0, scale: .4 }, { opacity: .9, scale: 1, duration: .06, yoyo: true, repeat: 1, ease: "none" }, 1.72);tl.fromTo("#fa-f5", { opacity: 0, scale: .4 }, { opacity: .9, scale: 1, duration: .06, yoyo: true, repeat: 1, ease: "none" }, 2.10);
+    tl.fromTo("#fa-card", { opacity: 0, rotationX: -50, y: 40 }, { opacity: 1, rotationX: 0, y: 0, duration: .45, ease: "power3.out" }, 0.24);
+    tl.fromTo("#fa-photo", { opacity: 0, scale: 1.15 }, { opacity: .9, scale: 1.25, duration: 1.2, ease: "power2.out" }, 2.60);
+    tl.fromTo("#fa-q", { opacity: 0 }, { opacity: 1, duration: .3 }, 4.23);
+    tl.fromTo("#fa-maybe", { opacity: 0, scale: 1.6, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: .25, ease: "power4.in" }, 5.35);
+    tl.fromTo("#father-cam", { x: 0 }, { x: 10, duration: .05, yoyo: true, repeat: 5, ease: "none" }, 5.60);
+
+    window.__timelines["father"] = tl;
+  </script>
+</template>
